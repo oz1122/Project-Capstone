@@ -26,9 +26,7 @@ import {
   TryOnMeta,
   extractTryOnMeta,
   getTryOnBadgeLabel,
-  getTryOnFallbackNotice,
-  getTryOnTechnicalCaption,
-} from "@/lib/tryOnEngine";
+  getTryOnFallbackNotice,} from "@/lib/tryOnEngine";
 
 type TryOnStatus = "idle" | "loading" | "success" | "error";
 type ViewMode = "tryon" | "compare" | "reference";
@@ -330,9 +328,6 @@ export default function ResultsPage() {
   const displayNotices = fallbackNotice
     ? [...tryOnWarnings, fallbackNotice]
     : tryOnWarnings;
-  const technicalCaption = getTryOnTechnicalCaption(
-    status === "success" && !isResetOriginal ? tryOnMeta : null
-  );
 
   const faceCompatPct = selectedRec
     ? Math.round(
@@ -676,9 +671,6 @@ export default function ResultsPage() {
           </button>
         </div>
 
-        <p className="mt-1.5 text-center font-body text-[10.5px] leading-snug text-[#8D6B62]">
-          {technicalCaption}
-        </p>
       </div>
 
       {/* =================================================================== */}

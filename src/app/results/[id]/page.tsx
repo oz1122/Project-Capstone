@@ -37,7 +37,7 @@ import {
   getApiBaseUrl,
   getTryOnBadgeLabel,
   getTryOnFallbackNotice,
-  getTryOnTechnicalCaption,
+  
 } from "@/lib/tryOnEngine";
 
 type TryOnStatus = "idle" | "loading" | "success" | "error";
@@ -372,9 +372,7 @@ function TryOnDetailContent() {
   const displayNotices = fallbackNotice
     ? [...tryOnWarnings, fallbackNotice]
     : tryOnWarnings;
-  const technicalCaption = getTryOnTechnicalCaption(
-    status === "success" && !isResetOriginal ? tryOnMeta : null
-  );
+  
 
   return (
     <section className="screen-fade relative min-h-dvh w-full pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
@@ -622,10 +620,7 @@ function TryOnDetailContent() {
           </div>
         )}
 
-        {/* Honest Technical Caption */}
-        <p className="mt-2 text-center font-body text-[10.5px] leading-snug text-[#8D6B62]">
-          {technicalCaption}
-        </p>
+       
       </div>
 
       {/* Compact Action Bar: Previous | Reset | Download | Next */}
