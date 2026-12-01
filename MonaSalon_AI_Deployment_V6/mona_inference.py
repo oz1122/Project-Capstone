@@ -242,6 +242,11 @@ class MonaSalonPredictor:
         threshold = float(self.config["confidence_threshold"]["value"])
         diag = prep.get("diagnostics", {})
         quality_warnings = self._collect_quality_warnings(diag)
+        faces_detected = int(prep.get("faces_detected", 1))
+        if faces_detected > 1:
+            quality_warnings.append(
+                f"Terdeteksi {faces_detected} wajah pada foto. Sistem menganalisis wajah utama terbesar."
+            )
 
         return {
             "success": True,
@@ -249,7 +254,7 @@ class MonaSalonPredictor:
             "confidence": top["score"],
             "predictions": ranking,
             "needs_review": (top["score"] < threshold) or (len(quality_warnings) > 0),
-            "faces_detected": int(prep.get("faces_detected", 1)),
+            "faces_detected": faces_detected,
             "model_version": self.config.get("model_name", "ConvNeXt-Small + GeoLandmarks V7"),
             "calibrated": True,
             "top2_margin": round(float(top["score"] - second["score"]), 6),

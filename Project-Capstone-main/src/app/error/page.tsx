@@ -1,22 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { TopBar } from "@/components/ui/TopBar";
 import { CameraModal } from "@/components/ui/CameraModal";
-import { readError, storeInvalidSimulation, storePhoto } from "@/lib/photo";
+import { storeInvalidSimulation, storePhoto } from "@/lib/photo";
+import { useStoredError } from "@/lib/useStoredPhoto";
 
 export default function ErrorPage() {
   const router = useRouter();
   const [cameraOpen, setCameraOpen] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    const err = readError();
-    if (err) {
-      setErrorMessage(err);
-    }
-  }, []);
+  const errorMessage = useStoredError();
 
   const handleBackToUpload = () => {
     storeInvalidSimulation(false);

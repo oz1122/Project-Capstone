@@ -8,3 +8,7 @@ scipy
 fastapi
 uvicorn
 python-multipart
+requests>=2.32.0
+python-dotenv>=1.0.0
+# Opsional (hanya jika memilih provider Google Gemini API):
+# google-genai>=3.5.0

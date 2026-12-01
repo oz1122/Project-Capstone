@@ -80,7 +80,7 @@ P(y = k \mid x) = \frac{\exp(z_k / T)}{\sum_{j=1}^{5} \exp(z_j / T)}
 $$
 
 - **`face_shape` & `confidence`**: kelas peringkat #1 beserta probabilitasnya (ditampilkan di UI sebagai `% Cocok`).
-- **`predictions[1]`**: kelas peringkat #2 (ditampilkan di UI sebagai `Alternatif: ... (%)`).
+- **`predictions[1]`**: kelas peringkat #2 beserta skornya pada payload API (disediakan di respons JSON, tidak ditampilkan pada kartu ringkasan UI).
 - **`top2_margin`**: selisih probabilitas peringkat #1 dan #2.
 
 ### 2.4 Kalibrasi `needs_review` & Quality Warnings

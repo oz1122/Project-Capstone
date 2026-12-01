@@ -10,6 +10,7 @@ import {
   storeError,
   storePrediction,
 } from "@/lib/photo";
+import { getApiBaseUrl } from "@/lib/tryOnEngine";
 
 const CIRCUMFERENCE = 867;
 
@@ -54,7 +55,7 @@ export default function ScanPage() {
         const formData = new FormData();
         formData.append("file", blob, "user-photo.jpg");
 
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+        const apiUrl = getApiBaseUrl();
         const startTime = Date.now();
 
         const response = await fetch(`${apiUrl}/predict`, {
